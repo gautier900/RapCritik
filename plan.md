@@ -54,34 +54,60 @@ Site de critiques et de notes d'albums de rap français. Les visiteurs consulten
 - Review `belongsTo` User et Album.
 - User `hasMany` Review, `belongsToMany` Album (favoris).
 
+## État actuel (08/12/26)
+
+Laravel vierge : seulement les migrations `users`, `cache`, `jobs`, la page `welcome` et la route `/`. Le PDF de description est dans `docs/` (non commité). Tout le reste est à faire.
+
 ## Étapes
 
-1. **Setup** : `laravel new rapcritik` (sans starter kit, Blade), configurer le `.env` MySQL, `composer run dev`, pousser sur GitHub.
-2. **Layout** : `components/layout.blade.php` avec navbar (liens différents selon `@auth`), footer et `$slot`.
-3. **Migrations et modèles** : `make:model Album -m` pour chaque table, avec `$fillable` et les relations.
-4. **Factories et seeders** : vrais artistes FR dans `ArtisteSeeder`, un compte admin, quelques reviews de test, puis `migrate:fresh --seed`.
-5. **Auth manuelle** : `AuthController` avec `showRegister`, `register` (`validate` + `Hash::make` + `Auth::login`), `showLogin`, `login` (`Auth::attempt` + `regenerate`) et `logout`. Vues `register.blade.php` et `login.blade.php`.
-6. **Pages publiques** : accueil, liste des albums (`Album::all()`), fiche album avec ses critiques, fiche artiste.
-7. **CRUD Review (entité principale)** : `create`, `store`, `edit`, `update` et `destroy` dans `ReviewController`. `validate()` contrôle les champs et `@error` affiche les erreurs. Un Gate `modifier-review` (`$user->id === $review->user_id`) protège l'édition et la suppression.
-8. **CRUD admin** (artistes, albums, genres) : Gate `est-admin` (`$user->is_admin`) avec `Gate::authorize`, et `@can` pour masquer les boutons.
-9. **Favoris** : boutons ajouter/retirer et page « Mes favoris » (voir la réserve sur `attach`/`detach` plus haut).
-10. **Finitions** : CSS, messages d'erreur, test des 3 profils (visiteur, utilisateur, admin), README avec la procédure d'installation (`migrate:fresh --seed`).
+### Étape 0 : rendu Moodle (09/12)
+
+- [ ] Compléter les noms du trinôme dans `docs/description-projet.html`.
+- [ ] Régénérer `docs/RapCritik_description.pdf`, le déposer sur Moodle, commiter `docs/`.
+
+### Étape 1 : socle (semaine du 14/12)
+
+- [ ] 1. **Setup** : `.env` MySQL (base `rapcritik`), `php artisan migrate`, vérifier `composer run dev`, pousser sur GitHub.
+- [ ] 2. **Migrations et modèles** : ajouter `is_admin` à `users` ; `make:model -m` pour `Artiste`, `Genre`, `Album`, `Review`, `Favori` ; `$fillable` et relations.
+- [ ] 3. **Factories et seeders** : vrais artistes et albums FR, compte admin, compte de test, quelques reviews ; `migrate:fresh --seed` sans erreur.
+- [ ] 4. **Layout** : `components/layout.blade.php` avec navbar (liens selon `@auth`), footer et `$slot`.
+- [ ] 5. **Auth manuelle** : `AuthController` (`showRegister`, `register` avec `validate` + `Hash::make` + `Auth::login`, `showLogin`, `login` avec `Auth::attempt` + `regenerate`, `logout`) et vues `register` / `login`. À terminer avant l'étape 7.
+
+### Étape 2 : fonctionnalités (vacances de Noël)
+
+- [ ] 6. **Pages publiques** : accueil, liste des albums (`Album::all()`), fiche album (moyenne calculée en PHP, critiques), fiche artiste.
+- [ ] 7. **CRUD Review (entité principale)** : `create`, `store`, `edit`, `update`, `destroy` dans `ReviewController`, avec `validate()` et `@error`. Gate `modifier-review` (`$user->id === $review->user_id`) sur l'édition et la suppression.
+- [ ] 8. **CRUD admin** (artistes, albums, genres) : Gate `est-admin` (`$user->is_admin`) avec `Gate::authorize`, `@can` pour masquer les boutons.
+- [ ] 9. **Favoris** : boutons ajouter/retirer et page « Mes favoris ». **À trancher avec le prof avant de coder** : `attach`/`detach` ou modèle `Favori` (`create`/`delete`).
+
+### Étape 3 : finitions (fin décembre)
+
+- [ ] 10. **CSS maison** et messages d'erreur propres.
+- [ ] 11. **Tests des 3 profils** (visiteur, utilisateur, admin) : vérifier qu'un utilisateur ne peut pas modifier les critiques des autres ni accéder à l'admin en tapant l'URL.
+- [ ] 12. **README** avec la procédure d'installation (`migrate:fresh --seed`).
+
+### Étape 4 : présentation (début janvier)
+
+- [ ] 13. Jeu de données de démo et compte de test.
+- [ ] 14. Répétition des 10 minutes.
 
 ## Répartition à trois
 
-- **A** : setup, migrations, modèles, seeders, auth manuelle.
-- **B** : CRUD Review, favoris, pages albums et artistes.
-- **C** : layout, CRUD admin, Gates, CSS.
+- **A** : setup, migrations, modèles, seeders, auth manuelle (étapes 1, 2, 3, 5).
+- **B** : pages publiques, CRUD Review, favoris (étapes 6, 7, 9).
+- **C** : layout, CRUD admin, Gates, CSS (étapes 4, 8, 10).
+
+Dépendance : B et C ne peuvent rien tester sans les migrations, seeders et l'auth de A. A pousse ces étapes sur GitHub en premier, puis chacun travaille sur sa branche.
 
 ## Calendrier indicatif
 
 | Période | Objectif |
 |---|---|
-| 08-09/12 | PDF Moodle rendu |
-| Semaine du 14/12 | Setup, migrations, seeders, auth |
-| Vacances de Noël | CRUD et fonctionnalités principales |
-| Fin décembre | Interface, finitions, tests |
-| Début janvier | Répétition de la démo |
+| 08-09/12 | PDF Moodle rendu (étape 0) |
+| Semaine du 14/12 | Setup, migrations, seeders, layout, auth (étape 1) |
+| Vacances de Noël | CRUD et fonctionnalités principales (étape 2) |
+| Fin décembre | Interface, finitions, tests (étape 3) |
+| Début janvier | Répétition de la démo (étape 4) |
 
 ## Présentation (10 min)
 

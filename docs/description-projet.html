@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>RapCritik - Sujet et description des fonctionnalités</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm; }
+  body { font-family: Calibri, Arial, sans-serif; font-size: 10.5pt; line-height: 1.35; color: #111; }
+  h1 { font-size: 22pt; margin: 0 0 2pt; }
+  .sub { color: #555; margin-bottom: 10pt; }
+  h2 { font-size: 13pt; border-bottom: 1.5px solid #222; padding-bottom: 2pt; margin: 12pt 0 5pt; }
+  ul { margin: 3pt 0 3pt 16pt; padding: 0; }
+  li { margin-bottom: 2pt; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0; }
+  th, td { border: 1px solid #888; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  .meta { font-size: 9.5pt; color: #333; }
+</style>
+</head>
+<body>
+
+<h1>RapCritik</h1>
+<div class="sub">Projet Laravel (BUT3 S5) : sujet choisi et description des fonctionnalités</div>
+<div class="meta"><b>Équipe :</b> trinôme (noms : à compléter) &nbsp;|&nbsp; <b>Technologies :</b> PHP, Laravel 13, Blade, MySQL</div>
+
+<h2>1. Sujet</h2>
+<p>RapCritik est un site de <b>critiques et de notes d'albums de rap français</b>. Il permet de découvrir un catalogue d'albums et d'artistes, de lire les avis de la communauté, puis de donner son propre avis (note de 1 à 5 et texte) et de garder ses albums préférés. Le site est utile à tout amateur de rap qui cherche un album à écouter ou veut partager son avis.</p>
+
+<h2>2. Profils d'utilisateurs</h2>
+<table>
+  <tr><th style="width:18%">Profil</th><th>Ce qu'il peut faire</th></tr>
+  <tr><td><b>Visiteur</b> (non connecté)</td><td>Consulter l'accueil, la liste des albums, les fiches album (avec la moyenne des notes et les critiques) et les fiches artiste. S'inscrire et se connecter.</td></tr>
+  <tr><td><b>Utilisateur connecté</b></td><td>Écrire, modifier et supprimer <i>ses</i> critiques. Ajouter ou retirer un album de ses favoris et consulter la page « Mes favoris ». Se déconnecter.</td></tr>
+  <tr><td><b>Administrateur</b></td><td>Tout ce que fait un utilisateur, plus la gestion du catalogue : ajout, modification et suppression des artistes, albums et genres.</td></tr>
+</table>
+
+<h2>3. Fonctionnalités</h2>
+<ul>
+  <li><b>Inscription et connexion</b> : formulaires avec validation, mot de passe haché, session sécurisée, déconnexion. La barre de navigation change selon que l'on est connecté ou non.</li>
+  <li><b>Pages publiques</b> : accueil, liste des albums, fiche album (pochette, artiste, genre, date de sortie, note moyenne, critiques), fiche artiste (ville, biographie, albums).</li>
+  <li><b>CRUD complet sur les critiques</b> (entité principale) : créer, lire, modifier, supprimer. Champs : note (1 à 5), titre, contenu. Les erreurs de saisie sont affichées sous chaque champ.</li>
+  <li><b>Favoris</b> : bouton ajouter/retirer sur chaque album et page « Mes favoris ».</li>
+  <li><b>Administration du catalogue</b> : CRUD des artistes, des albums et des genres, réservé aux administrateurs.</li>
+  <li><b>Droits d'accès</b> : un utilisateur ne peut modifier ou supprimer que ses propres critiques. Les boutons et pages réservés n'apparaissent pas (et ne sont pas accessibles) pour les profils non autorisés.</li>
+</ul>
+
+<h2>4. Base de données (MySQL, tables créées par migrations)</h2>
+<table>
+  <tr><th style="width:15%">Table</th><th>Champs principaux</th></tr>
+  <tr><td>users</td><td>name, email (unique), password, is_admin</td></tr>
+  <tr><td>artistes</td><td>nom, ville, bio, photo_url</td></tr>
+  <tr><td>genres</td><td>nom</td></tr>
+  <tr><td>albums</td><td>titre, date_sortie, pochette_url, artiste_id, genre_id</td></tr>
+  <tr><td>reviews</td><td>note, titre, contenu, user_id, album_id</td></tr>
+  <tr><td>favoris</td><td>user_id, album_id (table pivot)</td></tr>
+</table>
+<p><b>Relations :</b> un artiste a plusieurs albums (1-N) ; un genre a plusieurs albums (1-N) ; un album a plusieurs critiques (1-N) ; un utilisateur écrit plusieurs critiques (1-N) ; les favoris relient utilisateurs et albums (N-N).
+Le projet comporte au moins 3 modèles (User, Artiste, Genre, Album, Review).</p>
+
+<h2>5. Choix techniques</h2>
+<ul>
+  <li>Laravel (routes, contrôleurs, modèles Eloquent, vues Blade avec un composant layout commun), MySQL.</li>
+  <li>Authentification écrite à la main (<code>Auth::attempt</code>, <code>Hash::make</code>) et autorisations par Gates, comme vu en cours.</li>
+  <li>Jeu de données de démonstration (artistes français, albums, critiques, compte administrateur) généré par des factories et des seeders.</li>
+  <li>Pochettes et photos stockées sous forme d'URL (pas d'upload), CSS écrit par l'équipe.</li>
+  <li>Aucune notion hors cours n'est utilisée sans justification.</li>
+</ul>
+
+</body>
+</html>
