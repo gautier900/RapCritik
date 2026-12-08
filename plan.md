@@ -1,0 +1,93 @@
+# Plan du projet RapCritik (Laravel, rap français)
+
+Contrainte : n'utiliser que les notions vues en cours (PHP, PHP POO, Laravel 13). Tout le reste doit être justifié.
+
+**Deadline urgente : PDF « sujet + description des fonctionnalités » (1 page minimum) à rendre sur Moodle le 09/12/26.**
+Présentation de 10 minutes : première semaine de janvier 2027 (non alternants) ou troisième semaine (alternants).
+
+## Concept
+
+Site de critiques et de notes d'albums de rap français. Les visiteurs consultent. Les utilisateurs connectés écrivent des critiques et gèrent leurs favoris. Les admins gèrent le catalogue.
+
+## Ce que le cours couvre
+
+| Domaine | Notions autorisées |
+|---|---|
+| Setup | `laravel new` (sans starter kit, Blade), `composer run dev`, `.env` MySQL |
+| Artisan | `make:model -m`, `make:controller`, `make:migration`, `make:factory`, `make:seeder`, `make:view`, `migrate`, `migrate:fresh --seed`, `tinker` |
+| Routes | `Route::get/post/patch/delete`, `Route::view`, routes vers `[Controller::class, 'méthode']`, binding `{user}` |
+| Vues | Blade (`{{ }}`, `@if`, `@for`, `@foreach`), composant layout `<x-layout>` avec `$slot` et `<x-slot:title>` |
+| BDD | Migrations (`up`/`down`), `foreignIdFor()->constrained()->cascadeOnDelete()`, Eloquent (`all`, `find`, `where`, `create`, `update`, `save`, `delete`) |
+| Relations | `hasMany`, `belongsTo`, `belongsToMany` |
+| Données | Factories (`fake()`), Seeders, `DatabaseSeeder` avec `$this->call()` |
+| Formulaires | `@csrf`, `request()`, `$fillable`, `validate()`, `@error`, `$errors->any()` |
+| Auth | Authentification manuelle : `Auth::attempt`, `Auth::user/id/check`, `session()->regenerate()`, `Hash::make` |
+| Autorisation | Gates : `Gate::define` dans `AppServiceProvider`, `Gate::authorize`, `@can` / `@cannot` |
+| PHP / POO | Classes, héritage, interfaces, traits, exceptions, sessions, cookies, upload (`$_FILES`) |
+
+## Hors cours : à éviter ou à justifier
+
+- Breeze, Fortify et les starter kits : l'auth se fait à la main.
+- Policies : utiliser les Gates.
+- Middleware (`auth`, middleware admin) : protéger avec `Auth::check()` dans les contrôleurs et `@auth` dans Blade.
+- `Route::resource`, `withAvg`, `with()`, pagination : écrire les routes une par une, calculer la moyenne en PHP.
+- Bootstrap et Tailwind : CSS maison (à confirmer avec le prof).
+- Upload de fichiers : stocker une URL d'image dans un champ texte pour la pochette.
+- `attach`/`detach` pour les favoris : non cités dans le cours. À valider avec le prof, sinon utiliser un modèle `Favori` avec `create` et `delete`.
+
+## Base de données (6 migrations)
+
+| Table | Champs |
+|---|---|
+| `users` | name, email (unique), password, `is_admin` (boolean) |
+| `artistes` | nom, ville, bio, photo_url |
+| `genres` | nom |
+| `albums` | titre, date_sortie, pochette_url, `artiste_id`, `genre_id` |
+| `reviews` | note (1-5), titre, contenu, `user_id`, `album_id` |
+| `favoris` | `user_id`, `album_id` (pivot Many-to-Many) |
+
+### Relations
+
+- Artiste `hasMany` Album.
+- Genre `hasMany` Album.
+- Album `belongsTo` Artiste et Genre, `hasMany` Review, `belongsToMany` User (favoris).
+- Review `belongsTo` User et Album.
+- User `hasMany` Review, `belongsToMany` Album (favoris).
+
+## Étapes
+
+1. **Setup** : `laravel new rapcritik` (sans starter kit, Blade), configurer le `.env` MySQL, `composer run dev`, pousser sur GitHub.
+2. **Layout** : `components/layout.blade.php` avec navbar (liens différents selon `@auth`), footer et `$slot`.
+3. **Migrations et modèles** : `make:model Album -m` pour chaque table, avec `$fillable` et les relations.
+4. **Factories et seeders** : vrais artistes FR dans `ArtisteSeeder`, un compte admin, quelques reviews de test, puis `migrate:fresh --seed`.
+5. **Auth manuelle** : `AuthController` avec `showRegister`, `register` (`validate` + `Hash::make` + `Auth::login`), `showLogin`, `login` (`Auth::attempt` + `regenerate`) et `logout`. Vues `register.blade.php` et `login.blade.php`.
+6. **Pages publiques** : accueil, liste des albums (`Album::all()`), fiche album avec ses critiques, fiche artiste.
+7. **CRUD Review (entité principale)** : `create`, `store`, `edit`, `update` et `destroy` dans `ReviewController`. `validate()` contrôle les champs et `@error` affiche les erreurs. Un Gate `modifier-review` (`$user->id === $review->user_id`) protège l'édition et la suppression.
+8. **CRUD admin** (artistes, albums, genres) : Gate `est-admin` (`$user->is_admin`) avec `Gate::authorize`, et `@can` pour masquer les boutons.
+9. **Favoris** : boutons ajouter/retirer et page « Mes favoris » (voir la réserve sur `attach`/`detach` plus haut).
+10. **Finitions** : CSS, messages d'erreur, test des 3 profils (visiteur, utilisateur, admin), README avec la procédure d'installation (`migrate:fresh --seed`).
+
+## Répartition à trois
+
+- **A** : setup, migrations, modèles, seeders, auth manuelle.
+- **B** : CRUD Review, favoris, pages albums et artistes.
+- **C** : layout, CRUD admin, Gates, CSS.
+
+## Calendrier indicatif
+
+| Période | Objectif |
+|---|---|
+| 08-09/12 | PDF Moodle rendu |
+| Semaine du 14/12 | Setup, migrations, seeders, auth |
+| Vacances de Noël | CRUD et fonctionnalités principales |
+| Fin décembre | Interface, finitions, tests |
+| Début janvier | Répétition de la démo |
+
+## Présentation (10 min)
+
+- 1 min : le concept.
+- 2 min : le schéma de la BDD.
+- 5 min : démo en direct (visiteur, inscription, critique, admin).
+- 2 min : difficultés rencontrées et rôle de chacun.
+
+Préparer un jeu de données de démo et un compte de test.
