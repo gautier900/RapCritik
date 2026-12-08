@@ -67,11 +67,11 @@ Laravel vierge : seulement les migrations `users`, `cache`, `jobs`, la page `wel
 
 ### Étape 1 : socle (semaine du 14/12)
 
-- [ ] 1. **Setup** : `.env` MySQL (base `rapcritik`), `php artisan migrate`, vérifier `composer run dev`, pousser sur GitHub.
-- [ ] 2. **Migrations et modèles** : ajouter `is_admin` à `users` ; `make:model -m` pour `Artiste`, `Genre`, `Album`, `Review`, `Favori` ; `$fillable` et relations.
-- [ ] 3. **Factories et seeders** : vrais artistes et albums FR, compte admin, compte de test, quelques reviews ; `migrate:fresh --seed` sans erreur.
-- [ ] 4. **Layout** : `components/layout.blade.php` avec navbar (liens selon `@auth`), footer et `$slot`.
-- [ ] 5. **Auth manuelle** : `AuthController` (`showRegister`, `register` avec `validate` + `Hash::make` + `Auth::login`, `showLogin`, `login` avec `Auth::attempt` + `regenerate`, `logout`) et vues `register` / `login`. À terminer avant l'étape 7.
+c- [x] 1. **Setup** : `.env` MySQL (base `rapcritik`), `php artisan migrate`, vérifier `composer run dev`, pousser sur GitHub.
+- [x] 2. **Migrations et modèles** : ajouter `is_admin` à `users` ; `make:model -m` pour `Artiste`, `Genre`, `Album`, `Review`, `Favori` ; `$fillable` et relations.
+- [x] 3. **Factories et seeders** : vrais artistes et albums FR, compte admin, compte de test, quelques reviews ; `migrate:fresh --seed` sans erreur.
+- [x] 4. **Layout** : `components/layout.blade.php` avec navbar (liens selon `@auth`), footer et `$slot`.
+- [x] 5. **Auth manuelle** : `AuthController` (`showRegister`, `register` avec `validate` + `Hash::make` + `Auth::login`, `showLogin`, `login` avec `Auth::attempt` + `regenerate`, `logout`) et vues `register` / `login`. À terminer avant l'étape 7.
 
 ### Étape 2 : fonctionnalités (vacances de Noël)
 
