@@ -54,9 +54,9 @@ Site de critiques et de notes d'albums de rap français. Les visiteurs consulten
 - Review `belongsTo` User et Album.
 - User `hasMany` Review, `belongsToMany` Album (favoris).
 
-## État actuel (08/12/26)
+## État actuel (10/12/26)
 
-Laravel vierge : seulement les migrations `users`, `cache`, `jobs`, la page `welcome` et la route `/`. Le PDF de description est dans `docs/` (non commité). Tout le reste est à faire.
+Étapes 1 à 5 faites. Étape 6 écrite (contrôleurs `AccueilController`, `AlbumController`, `ArtisteController`, vues `accueil`, `albums/index`, `albums/show`, `artistes/show`), à tester avant de commiter.
 
 ## Étapes
 
@@ -67,7 +67,7 @@ Laravel vierge : seulement les migrations `users`, `cache`, `jobs`, la page `wel
 
 ### Étape 1 : socle (semaine du 14/12)
 
-c- [x] 1. **Setup** : `.env` MySQL (base `rapcritik`), `php artisan migrate`, vérifier `composer run dev`, pousser sur GitHub.
+- [x] 1. **Setup** : `.env` MySQL (base `rapcritik`), `php artisan migrate`, vérifier `composer run dev`, pousser sur GitHub.
 - [x] 2. **Migrations et modèles** : ajouter `is_admin` à `users` ; `make:model -m` pour `Artiste`, `Genre`, `Album`, `Review`, `Favori` ; `$fillable` et relations.
 - [x] 3. **Factories et seeders** : vrais artistes et albums FR, compte admin, compte de test, quelques reviews ; `migrate:fresh --seed` sans erreur.
 - [x] 4. **Layout** : `components/layout.blade.php` avec navbar (liens selon `@auth`), footer et `$slot`.
@@ -75,7 +75,7 @@ c- [x] 1. **Setup** : `.env` MySQL (base `rapcritik`), `php artisan migrate`, v�
 
 ### Étape 2 : fonctionnalités (vacances de Noël)
 
-- [ ] 6. **Pages publiques** : accueil, liste des albums (`Album::all()`), fiche album (moyenne calculée en PHP, critiques), fiche artiste.
+- [ ] 6. **Pages publiques** (écrite, à tester) : accueil, liste des albums (`Album::all()`), fiche album (moyenne calculée en PHP, critiques), fiche artiste.
 - [ ] 7. **CRUD Review (entité principale)** : `create`, `store`, `edit`, `update`, `destroy` dans `ReviewController`, avec `validate()` et `@error`. Gate `modifier-review` (`$user->id === $review->user_id`) sur l'édition et la suppression.
 - [ ] 8. **CRUD admin** (artistes, albums, genres) : Gate `est-admin` (`$user->is_admin`) avec `Gate::authorize`, `@can` pour masquer les boutons.
 - [ ] 9. **Favoris** : boutons ajouter/retirer et page « Mes favoris ». **À trancher avec le prof avant de coder** : `attach`/`detach` ou modèle `Favori` (`create`/`delete`).
@@ -91,13 +91,42 @@ c- [x] 1. **Setup** : `.env` MySQL (base `rapcritik`), `php artisan migrate`, v�
 - [ ] 13. Jeu de données de démo et compte de test.
 - [ ] 14. Répétition des 10 minutes.
 
-## Répartition à trois
+## Répartition à deux (deux branches Git)
 
-- **A** : setup, migrations, modèles, seeders, auth manuelle (étapes 1, 2, 3, 5).
-- **B** : pages publiques, CRUD Review, favoris (étapes 6, 7, 9).
-- **C** : layout, CRUD admin, Gates, CSS (étapes 4, 8, 10).
+### Préparation commune sur `main` (avant de se séparer)
 
-Dépendance : B et C ne peuvent rien tester sans les migrations, seeders et l'auth de A. A pousse ces étapes sur GitHub en premier, puis chacun travaille sur sa branche.
+- [ ] Tester l'étape 6 avec `composer run dev`, la commiter et la pousser.
+- [ ] Définir les deux Gates dans `AppServiceProvider` : `modifier-review` (`$user->id === $review->user_id`) et `est-admin` (`$user->is_admin`).
+- [ ] Mettre tous les liens du menu dans le layout (Accueil, Albums, Mes favoris avec `@auth`, Admin avec `@can('est-admin')`). Un lien peut mener à une 404 au début.
+- [ ] Dans `routes/web.php`, ajouter deux blocs de commentaires : `// --- Branche critiques ---` et `// --- Branche admin ---`.
+- [ ] Dans `albums/show.blade.php`, ajouter deux zones : `{{-- Zone critiques --}}` et `{{-- Zone admin --}}`.
+- [ ] Pousser `main`, puis chacun crée sa branche : `git switch -c critiques` ou `git switch -c admin`.
+
+### Branche `critiques` (A) : étapes 6, 7, 9
+
+- Pages publiques (finir l'étape 6 si besoin), CRUD Review, favoris.
+- Fichiers à A : `ReviewController`, `FavoriController`, vues `reviews/*` et `favoris`, `AccueilController`, `AlbumController` (`index`, `show`), `ArtisteController` (`show`) et leurs vues existantes.
+
+### Branche `admin` (B) : étapes 8, 10, 12
+
+- CRUD admin des artistes, albums et genres, CSS maison, README.
+- Fichiers à B : `GenreController`, `AdminController`, vues `artistes/create`, `artistes/edit`, `albums/create`, `albums/edit`, `genres/*`, `admin`, `public/css/style.css`, `README.md`.
+- Pour les méthodes admin d'`AlbumController` et `ArtisteController` (`create`, `store`, `edit`, `update`, `destroy`) : B les ajoute **sous** les méthodes existantes, sans toucher `index` ni `show`.
+
+### Fichiers partagés
+
+| Fichier | Règle |
+|---|---|
+| `routes/web.php` | Chacun n'écrit que dans son bloc |
+| `albums/show.blade.php` | A dans la zone critiques, B dans la zone admin |
+| `AlbumController`, `ArtisteController` | A garde `index`/`show`, B ajoute les méthodes admin en dessous |
+| Layout, `AppServiceProvider`, migrations, modèles | Préparés sur `main`, on n'y touche plus. Si besoin, prévenir l'autre et le faire sur `main` |
+
+### Fusion
+
+1. Commiter petit et souvent. Quand l'autre a fusionné, faire `git merge main` dans sa branche.
+2. Le premier qui a fini fusionne dans `main`. Le second fait `git merge main` dans sa branche, règle les conflits, teste, puis fusionne.
+3. Ensemble après la fusion : étapes 11, 13 et 14.
 
 ## Calendrier indicatif
 
