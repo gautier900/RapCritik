@@ -3,7 +3,7 @@
 
     <h1>Inscription</h1>
 
-    <form method="POST" action="/register">
+    <form class="formulaire" method="POST" action="/register">
         @csrf
 
         <label for="name">Nom</label>

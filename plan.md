@@ -54,9 +54,9 @@ Site de critiques et de notes d'albums de rap français. Les visiteurs consulten
 - Review `belongsTo` User et Album.
 - User `hasMany` Review, `belongsToMany` Album (favoris).
 
-## État actuel (10/12/26)
+## État actuel (28/12/26)
 
-Étapes 1 à 5 faites. Étape 6 écrite (contrôleurs `AccueilController`, `AlbumController`, `ArtisteController`, vues `accueil`, `albums/index`, `albums/show`, `artistes/show`), à tester avant de commiter.
+Étapes 1 à 12 faites et testées (tests PHPUnit et parcours des 3 profils dans le navigateur). Reste la présentation (étapes 13 et 14).
 
 ## Étapes
 
@@ -75,16 +75,16 @@ Site de critiques et de notes d'albums de rap français. Les visiteurs consulten
 
 ### Étape 2 : fonctionnalités (vacances de Noël)
 
-- [ ] 6. **Pages publiques** (écrite, à tester) : accueil, liste des albums (`Album::all()`), fiche album (moyenne calculée en PHP, critiques), fiche artiste.
-- [ ] 7. **CRUD Review (entité principale)** : `create`, `store`, `edit`, `update`, `destroy` dans `ReviewController`, avec `validate()` et `@error`. Gate `modifier-review` (`$user->id === $review->user_id`) sur l'édition et la suppression.
-- [ ] 8. **CRUD admin** (artistes, albums, genres) : Gate `est-admin` (`$user->is_admin`) avec `Gate::authorize`, `@can` pour masquer les boutons.
-- [ ] 9. **Favoris** : boutons ajouter/retirer et page « Mes favoris ». **À trancher avec le prof avant de coder** : `attach`/`detach` ou modèle `Favori` (`create`/`delete`).
+- [x] 6. **Pages publiques** : accueil, liste des albums (`Album::all()`), fiche album (moyenne calculée en PHP, critiques), fiche artiste.
+- [x] 7. **CRUD Review (entité principale)** : `create`, `store`, `edit`, `update`, `destroy` dans `ReviewController`, avec `validate()` et `@error`. Gate `modifier-review` (`$user->id === $review->user_id`) sur l'édition et la suppression.
+- [x] 8. **CRUD admin** (artistes, albums, genres) : Gate `est-admin` (`$user->is_admin`) avec `Gate::authorize`, `@can` pour masquer les boutons.
+- [x] 9. **Favoris** : boutons ajouter/retirer et page « Mes favoris ». Choix retenu : modèle `Favori` (`create`/`delete`), à confirmer avec le prof.
 
 ### Étape 3 : finitions (fin décembre)
 
-- [ ] 10. **CSS maison** et messages d'erreur propres.
-- [ ] 11. **Tests des 3 profils** (visiteur, utilisateur, admin) : vérifier qu'un utilisateur ne peut pas modifier les critiques des autres ni accéder à l'admin en tapant l'URL.
-- [ ] 12. **README** avec la procédure d'installation (`migrate:fresh --seed`).
+- [x] 10. **CSS maison** et messages d'erreur propres.
+- [x] 11. **Tests des 3 profils** (visiteur, utilisateur, admin) : vérifier qu'un utilisateur ne peut pas modifier les critiques des autres ni accéder à l'admin en tapant l'URL.
+- [x] 12. **README** avec la procédure d'installation (`migrate:fresh --seed`).
 
 ### Étape 4 : présentation (début janvier)
 

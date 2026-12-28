@@ -18,3 +18,11 @@ Site de critiques et de notes d'albums de rap français (projet Laravel, BUT3 S5
 ## Tests
 
 `php artisan test`
+
+## Notions utilisées en plus du cours
+
+- `orderBy` et `limit` (accueil) : équivalents du `ORDER BY` et du `LIMIT` de SQL, pour afficher les 4 dernières sorties.
+- Composant Blade `<x-carte-album>` : même principe que `<x-layout>`, avec un paramètre (`@props`). Il évite de recopier la carte d'album dans 4 pages.
+- `lang/fr/validation.php` : traduction des messages de `validate()`, activée par `APP_LOCALE=fr` dans `.env`.
+- `confirm()` en JavaScript : demande une confirmation avant une suppression.
+- Tests PHPUnit : vérifient les droits des 3 profils (visiteur, utilisateur, admin).

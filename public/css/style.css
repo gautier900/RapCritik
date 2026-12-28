@@ -1,31 +1,140 @@
-/* CSS de base, à compléter à l'étape finitions */
+* { box-sizing: border-box; }
+
 body {
     font-family: Arial, sans-serif;
     margin: 0;
     background: #f4f4f4;
     color: #222;
+    line-height: 1.5;
 }
 
+a { color: #8a1c1c; }
+
+main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+
+footer { text-align: center; padding: 16px; color: #666; }
+
+/* Barre de navigation */
 .navbar {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     padding: 12px 24px;
     background: #111;
     color: #fff;
 }
 
-.navbar a { color: #fff; text-decoration: none; margin-right: 16px; }
+.navbar a { color: #fff; text-decoration: none; }
+.navbar a:hover { text-decoration: underline; }
 .navbar .logo { font-weight: bold; font-size: 1.3em; }
-.navbar .liens { display: flex; align-items: center; }
-.navbar form { margin: 0; }
+.navbar .liens { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.navbar .utilisateur { color: #bbb; }
 
-main { max-width: 800px; margin: 24px auto; padding: 0 16px; }
+/* Boutons */
+button, .bouton {
+    display: inline-block;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 4px;
+    background: #8a1c1c;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    text-decoration: none;
+    cursor: pointer;
+}
 
-form label { display: block; margin-top: 12px; }
-form input { display: block; width: 100%; padding: 8px; box-sizing: border-box; }
-form button { margin-top: 16px; padding: 8px 16px; cursor: pointer; }
+button:hover, .bouton:hover { background: #6d1414; }
+.danger { background: #555; }
+.danger:hover { background: #333; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
+/* Cartes d'albums */
+.grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 16px;
+}
+
+.carte {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    color: #222;
+    text-decoration: none;
+}
+
+.carte:hover { border-color: #8a1c1c; }
+
+/* Pochette : une image, ou le titre sur fond sombre s'il n'y a pas d'image */
+.pochette {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 1;
+    padding: 12px;
+    background: #2b2b2b;
+    color: #fff;
+    text-align: center;
+    object-fit: cover;
+}
+
+img.pochette { padding: 0; }
+
+/* Fiches album et artiste */
+.fiche { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
+.fiche .pochette { width: 240px; }
+.fiche .infos { flex: 1; min-width: 260px; }
+.fiche h1 { margin-top: 0; }
+
+/* Critiques */
+.critique {
+    margin-bottom: 16px;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.critique h3 { margin: 0; }
+.critique p { margin: 8px 0; }
+.texte { white-space: pre-line; overflow-wrap: anywhere; }
+.note { color: #8a1c1c; font-weight: bold; }
+.discret { color: #666; font-size: 0.9em; }
+
+/* Formulaires */
+.formulaire { max-width: 520px; }
+.formulaire label { display: block; margin-top: 12px; }
+
+.formulaire input, .formulaire select, .formulaire textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    font: inherit;
+}
+
+.formulaire button { margin-top: 16px; }
+
+/* Messages */
 .erreur { color: #b00020; margin: 4px 0 0; }
 
-footer { text-align: center; padding: 16px; color: #666; }
+.succes {
+    padding: 10px 14px;
+    background: #e2f3e4;
+    border: 1px solid #9ccba1;
+    border-radius: 4px;
+}
+
+/* Tableaux de la page admin */
+table { width: 100%; border-collapse: collapse; background: #fff; }
+td { padding: 8px 12px; border-bottom: 1px solid #ddd; }
+td .actions { justify-content: flex-end; }

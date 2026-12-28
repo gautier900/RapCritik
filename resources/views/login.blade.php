@@ -3,7 +3,7 @@
 
     <h1>Connexion</h1>
 
-    <form method="POST" action="/login">
+    <form class="formulaire" method="POST" action="/login">
         @csrf
 
         <label for="email">Email</label>

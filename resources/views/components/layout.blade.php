@@ -12,8 +12,13 @@
 
         <div class="liens">
             <a href="/">Accueil</a>
+            <a href="/albums">Albums</a>
 
             @auth
+                <a href="/favoris">Mes favoris</a>
+                @can('est-admin')
+                    <a href="/admin">Admin</a>
+                @endcan
                 <span class="utilisateur">Connecté : {{ Auth::user()->name }}</span>
                 <form method="POST" action="/logout">
                     @csrf
@@ -29,6 +34,10 @@
     </nav>
 
     <main>
+        @if (session('succes'))
+            <p class="succes">{{ session('succes') }}</p>
+        @endif
+
         {{ $slot }}
     </main>
 

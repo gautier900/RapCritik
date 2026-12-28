@@ -35,13 +35,15 @@ class Album extends Model
     // Moyenne des notes calculée en PHP (pas de withAvg)
     public function moyenne(): ?float
     {
-        $total = 0;
-        $nombre = 0;
-        foreach ($this->reviews as $review) {
-            $total += $review->note;
-            $nombre++;
+        if (count($this->reviews) === 0) {
+            return null;
         }
 
-        return $nombre > 0 ? round($total / $nombre, 1) : null;
+        $total = 0;
+        foreach ($this->reviews as $review) {
+            $total += $review->note;
+        }
+
+        return round($total / count($this->reviews), 1);
     }
 }
